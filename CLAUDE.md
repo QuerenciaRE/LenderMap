@@ -54,7 +54,8 @@ the scorecard, and the roadmap.
 ## Data facts that shape the code (do not "fix" these)
 
 - Units: FDIC amounts are reported in $ thousands (x1000 in `build_metrics.py`); NCUA in whole dollars. The site shows $M.
-- Latest quarter is auto-detected (`dl_fdic.py::latest_repdte`, `dl_ncua.sh` stops at the first 404).
+- Latest quarter is auto-detected (`dl_fdic.py::latest_repdte`, `dl_ncua.sh` stops at the first 404). FDIC posts
+  weeks before NCUA, so `package_site.py` uses the newest quarter both charters have (the site holds until NCUA posts).
 - NCUA changed the 5300 form in 2017Q2 (commercial schedule FS220L). `build_metrics.py::cus()` splices old/new
   account codes per cycle (`new_form` flag). Credit unions with no commercial lending leave the schedule blank -> 0.
 - NCUA Acct_525 (CRE rate) is reported in basis points. Acct_788 is NOT brokered deposits (it is brokered CDs held as
