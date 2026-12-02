@@ -5,6 +5,10 @@ os.makedirs(f'{SITE}/history', exist_ok=True); os.makedirs(f'{SITE}/history_stat
 
 STATES_OK = set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP FM MH PW'.split())
 m = pd.read_parquet(f'{D}/metrics_quarterly.parquet').sort_values(['lender_id', 'period'])
+# FDIC publishes each quarter weeks before NCUA: use the newest quarter both charters have, so banks and CUs stay comparable
+common = m.groupby('charter')['period'].max().min()
+if m['period'].max() > common: print('holding at', common.date(), '- newer quarter not yet out for both charters:', m.groupby('charter')['period'].max().astype(str).to_dict())
+m = m[m['period'] <= common]
 L = pd.read_parquet(f'{D}/lenders.parquet'); B = pd.read_parquet(f'{D}/branches.parquet')
 geo = pd.read_parquet(f'{D}/cu_geocoded.parquet') if os.path.exists(f'{D}/cu_geocoded.parquet') else None
 
